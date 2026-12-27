@@ -1490,7 +1490,7 @@ public ref partial struct Utf8StringWriter<TBufferWriter>
         if (alignment == 0 && format == null)
         {
             int bytesWritten;
-            while (!Utf8Formatter.TryFormat(value, destination, out bytesWritten, default))
+            while (!value.TryFormat(destination, out bytesWritten, default, formatProvider))
             {
                 GrowCore(0);
             }
@@ -1525,7 +1525,7 @@ public ref partial struct Utf8StringWriter<TBufferWriter>
         if (alignment == 0 && format == null)
         {
             int bytesWritten;
-            while (!Utf8Formatter.TryFormat(value, destination, out bytesWritten, default))
+            while (!value.TryFormat(destination, out bytesWritten, default, formatProvider))
             {
                 GrowCore(0);
             }
@@ -1559,7 +1559,7 @@ public ref partial struct Utf8StringWriter<TBufferWriter>
         if (alignment == 0 && format == null)
         {
             int bytesWritten;
-            while (!Utf8Formatter.TryFormat(value, destination, out bytesWritten, default))
+            while (!value.TryFormat(destination, out bytesWritten, default, formatProvider))
             {
                 GrowCore(0);
             }
@@ -1627,7 +1627,7 @@ public ref partial struct Utf8StringWriter<TBufferWriter>
         if (alignment == 0 && format == null)
         {
             int bytesWritten;
-            while (!Utf8Formatter.TryFormat(value, destination, out bytesWritten, default))
+            while (!value.TryFormat(destination, out bytesWritten, default, formatProvider))
             {
                 GrowCore(0);
             }
@@ -1661,7 +1661,7 @@ public ref partial struct Utf8StringWriter<TBufferWriter>
         if (alignment == 0 && format == null)
         {
             int bytesWritten;
-            while (!Utf8Formatter.TryFormat(value, destination, out bytesWritten, default))
+            while (!value.TryFormat(destination, out bytesWritten, default, formatProvider))
             {
                 GrowCore(0);
             }
@@ -1695,7 +1695,7 @@ public ref partial struct Utf8StringWriter<TBufferWriter>
         if (alignment == 0 && format == null)
         {
             int bytesWritten;
-            while (!Utf8Formatter.TryFormat(value, destination, out bytesWritten, default))
+            while (!value.TryFormat(destination, out bytesWritten, default, formatProvider))
             {
                 GrowCore(0);
             }
@@ -1729,7 +1729,7 @@ public ref partial struct Utf8StringWriter<TBufferWriter>
         if (alignment == 0 && format == null)
         {
             int bytesWritten;
-            while (!Utf8Formatter.TryFormat(value, destination, out bytesWritten, default))
+            while (!value.TryFormat(destination, out bytesWritten, default, formatProvider))
             {
                 GrowCore(0);
             }
@@ -1763,7 +1763,7 @@ public ref partial struct Utf8StringWriter<TBufferWriter>
         if (alignment == 0 && format == null)
         {
             int bytesWritten;
-            while (!Utf8Formatter.TryFormat(value, destination, out bytesWritten, default))
+            while (!value.TryFormat(destination, out bytesWritten, default, formatProvider))
             {
                 GrowCore(0);
             }
@@ -1797,7 +1797,7 @@ public ref partial struct Utf8StringWriter<TBufferWriter>
         if (alignment == 0 && format == null)
         {
             int bytesWritten;
-            while (!Utf8Formatter.TryFormat(value, destination, out bytesWritten, default))
+            while (!value.TryFormat(destination, out bytesWritten, default, formatProvider))
             {
                 GrowCore(0);
             }
@@ -1831,7 +1831,7 @@ public ref partial struct Utf8StringWriter<TBufferWriter>
         if (alignment == 0 && format == null)
         {
             int bytesWritten;
-            while (!Utf8Formatter.TryFormat(value, destination, out bytesWritten, default))
+            while (!value.TryFormat(destination, out bytesWritten, default, formatProvider))
             {
                 GrowCore(0);
             }
@@ -1865,7 +1865,7 @@ public ref partial struct Utf8StringWriter<TBufferWriter>
         if (alignment == 0 && format == null)
         {
             int bytesWritten;
-            while (!Utf8Formatter.TryFormat(value, destination, out bytesWritten, default))
+            while (!value.TryFormat(destination, out bytesWritten, default, formatProvider))
             {
                 GrowCore(0);
             }

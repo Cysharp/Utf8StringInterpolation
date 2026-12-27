@@ -312,7 +312,7 @@ public ref partial struct Utf8StringWriter<TBufferWriter>
         {
             // add left whitespace
             // first, write to temp buffer
-            using var buffer = Utf8String.CreateWriter(out var builder);
+            using var buffer = Utf8String.CreateWriter(out var builder, formatProvider);
             builder.AppendFormatted(value, 0, format); // no alignment
             builder.Flush();
 
