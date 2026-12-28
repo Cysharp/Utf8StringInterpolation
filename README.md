@@ -132,7 +132,7 @@ var writer = Utf8String.CreateWriter(bufferWriter);
 
 // call each append methods.
 writer.Append("foo");
-writer.AppendFormat($"bar {Guid.NewGuid}");
+writer.AppendFormat($"bar {Guid.NewGuid()}");
 
 // finally call Flush(or Dispose)
 writer.Flush();
@@ -157,7 +157,7 @@ using var buffer = Utf8String.CreateWriter(out var writer);
 
 // call each append methods.
 writer.Append("foo");
-writer.AppendFormat($"bar {Guid.NewGuid}");
+writer.AppendFormat($"bar {Guid.NewGuid()}");
 
 // finally call Flush(no need to call Dispose for writer)
 writer.Flush();
