@@ -87,6 +87,15 @@ namespace Utf8StringInterpolation.Tests
                  .Should().Be($"\u30cf\u30fc\u30c8: {"\u2764"}, \u5bb6\u65cf: {"\uD83D\uDC69\u200D\uD83D\uDC69\u200D\uD83D\uDC67\u200D\uD83D\uDC67"}(\u7d75\u6587\u5b57)");
         }
 
+        [Theory]
+        [InlineData(0xD800)]
+        [InlineData(0xDC00)]
+        public void UnpairedSurrogateChar(int codeUnit)
+        {
+            var value = (char)codeUnit;
+            Assert.Equal(new byte[] { 0xEF, 0xBF, 0xBD }, Utf8String.Format($"{value}"));
+        }
+
         [Fact]
         public void MultibyteStringAlignment()
         {
