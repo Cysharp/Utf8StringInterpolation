@@ -10,7 +10,11 @@ namespace Utf8StringInterpolation
         public static bool TryFormat(this char value, Span<byte> utf8Destination, out int bytesWritten, string? format, IFormatProvider? formatProvider)
         {
 #if NET6_0_OR_GREATER
-            return new Rune(value).TryEncodeToUtf8(utf8Destination, out bytesWritten);
+            if (!Rune.TryCreate(value, out var rune))
+            {
+                rune = Rune.ReplacementChar;
+            }
+            return rune.TryEncodeToUtf8(utf8Destination, out bytesWritten);
 #else
             Span<char> xs = stackalloc char[1];
             xs[0] = value;
