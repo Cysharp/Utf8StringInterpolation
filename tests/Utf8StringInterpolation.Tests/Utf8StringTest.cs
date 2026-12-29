@@ -17,5 +17,24 @@ namespace Utf8StringInterpolation.Tests
             bytes.Slice(0, written).ToArray().Should().Be("aaaa10");
             Utf8String.TryFormat(bytes, out _, $"aaaa{10}bbbb{4}ccccc{5}").Should().BeFalse();
         }
+
+        [Fact]
+        public void AlignedEmptyAndNullString()
+        {
+            var empty = "";
+            string? nullString = null;
+            Utf8String.Format($"[{empty,3}]").Should().Be("[   ]");
+            Utf8String.Format($"[{empty,-3}]").Should().Be("[   ]");
+            Utf8String.Format($"[{nullString!,3}]").Should().Be("[   ]");
+            Utf8String.Format($"[{nullString!,-3}]").Should().Be("[   ]");
+
+            Span<byte> bytes = stackalloc byte[100];
+            Utf8String.TryFormat(bytes, out var written, $"[{empty,3}]").Should().BeTrue();
+            written.Should().Be(5);
+            bytes.Slice(0, written).ToArray().Should().Be("[   ]");
+
+            Span<byte> tooSmall = stackalloc byte[4];
+            Utf8String.TryFormat(tooSmall, out _, $"[{empty,3}]").Should().BeFalse();
+        }
     }
 }

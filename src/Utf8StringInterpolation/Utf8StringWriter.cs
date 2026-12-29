@@ -171,6 +171,12 @@ public ref partial struct Utf8StringWriter<TBufferWriter>
             return;
         }
 
+        if (string.IsNullOrEmpty(value))
+        {
+            AppendWhitespace(alignment < 0 ? -alignment : alignment);
+            return;
+        }
+
         // add left whitespace
         if (alignment > 0)
         {

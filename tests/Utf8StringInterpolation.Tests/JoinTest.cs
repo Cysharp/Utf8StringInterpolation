@@ -138,6 +138,21 @@
             //Utf8String.Concat(values.ToList()).Should().Be(expected);
             //Utf8String.Concat(values.AsEnumerable()).Should().Be(expected);
         }
+
+        [Fact]
+        public void JoinWithEmptySeparator()
+        {
+            Utf8String.Join("", new[] { "A", "B" }).Should().Be("AB");
+            Utf8String.Join("", new[] { 1, 2 }.AsEnumerable()).Should().Be("12");
+
+            var bufferWriter = new System.Buffers.ArrayBufferWriter<byte>();
+            Utf8String.Join(bufferWriter, "", new[] { "A", "B" });
+            bufferWriter.WrittenSpan.ToArray().Should().Be("AB");
+
+            var genericBufferWriter = new System.Buffers.ArrayBufferWriter<byte>();
+            Utf8String.Join(genericBufferWriter, "", new[] { 1, 2 }.AsEnumerable());
+            genericBufferWriter.WrittenSpan.ToArray().Should().Be("12");
+        }
     }
 
 }

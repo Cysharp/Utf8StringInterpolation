@@ -23,6 +23,8 @@ namespace Utf8StringInterpolation
 
 		public static int GetByteCount(this Encoding encoding, scoped ReadOnlySpan<char> chars)
 		{
+			if (chars.IsEmpty) return 0;
+
 			unsafe
 			{
 				fixed (char* charsPtr = &MemoryMarshal.GetReference(chars))
@@ -34,6 +36,8 @@ namespace Utf8StringInterpolation
 
 		public static int GetBytes(this Encoding encoding, scoped ReadOnlySpan<char> chars, scoped Span<byte> bytes)
 		{
+			if (chars.IsEmpty) return 0;
+
 			unsafe
 			{
 				fixed (char* charsPtr = &MemoryMarshal.GetReference(chars))
